@@ -2,8 +2,10 @@ sonar.projectKey=GitOPS-app
 sonar.projectName=GitOPS-app
 sonar.projectVersion=1.0
 
-sonar.sources=src/
+sonar.sources=src/main
+sonar.tests=src/test
 sonar.java.binaries=target/classes
+sonar.java.test.binaries=target/test-classes
 
 sonar.junit.reportsPath=target/surefire-reports/
 sonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
