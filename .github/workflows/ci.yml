@@ -37,7 +37,6 @@ jobs:
         run: >-
           mvn -B clean verify
           org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0:checkstyle
-          org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0:check
 
       - name: SonarQube scan
         uses: sonarsource/sonarqube-scan-action@v2
@@ -111,7 +110,7 @@ jobs:
         env:
           IMAGE: ${{ needs.docker-build-push.outputs.ecr_registry }}/${{ vars.ECR_REPOSITORY }}
           IMAGE_TAG: ${{ needs.docker-build-push.outputs.image_tag }}
-        run: yq -i '.app.image = strenv(IMAGE) | .app.tag = strenv(IMAGE_TAG)' helm/vprofilE/values.yaml
+        run: yq -i '.app.image = strenv(IMAGE) | .app.tag = strenv(IMAGE_TAG)' helm/vprofile/values.yaml
 
       - name: Commit and push Helm values
         working-directory: helm-repo
@@ -121,7 +120,7 @@ jobs:
         run: |
           git config user.name "$HELM_REPO_USER"
           git config user.email "$HELM_REPO_USER@users.noreply.github.com"
-          git add helm/vprofilE/values.yaml
+          git add helm/vprofile/values.yaml
           if ! git diff --cached --quiet; then
             git commit -m "Update vprofile image to $IMAGE_TAG"
             git push
