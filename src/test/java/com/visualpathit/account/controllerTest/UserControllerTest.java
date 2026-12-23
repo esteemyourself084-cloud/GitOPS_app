@@ -93,11 +93,11 @@ public class UserControllerTest {
 		
 	}
 	@Test
-	public void welcomeAfterDirectLoginTestHappyFlow() throws Exception{
+	public void rootShowsLoginPageTestHappyFlow() throws Exception{
 		mockMvc.perform(get("/"))
         .andExpect(status().isOk())
-        .andExpect(view().name("welcome"))
-        .andExpect(forwardedUrl("welcome"));
+        .andExpect(view().name("login"))
+        .andExpect(forwardedUrl("login"));
 		
 	}
 	@Test
