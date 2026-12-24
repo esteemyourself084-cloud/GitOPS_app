@@ -10,6 +10,10 @@ This is one of three repositories that make up a full GitOps pipeline:
 | **GitOPS_app** (this one) | Application code and the CI/CD pipeline |
 | [GitOPS_helm](https://github.com/esteemyourself084-cloud/GitOPS_helm) | Helm chart that Argo CD deploys |
 
+The application running on Amazon EKS after logging in:
+
+![The vProfile welcome page, showing a profile and a feed of posts](docs/images/app-welcome.png)
+
 ## The pipeline
 
 The workflow is in [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
