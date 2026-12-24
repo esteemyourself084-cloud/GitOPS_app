@@ -37,6 +37,10 @@ flowchart TD
 | `docker-build-push` | Pushes to `main` | Builds the image and pushes it to ECR, tagged with the commit ID and `latest` |
 | `update-helm` | After the image is pushed | Writes the new image tag to the Helm repository |
 
+A successful run after merging to `main`. `build-and-sonar` is skipped here because it already ran on the pull request:
+
+![GitHub Actions run with docker-build-push and update-helm both successful](docs/images/pipeline-success.png)
+
 The pipeline never connects to the cluster. Argo CD pulls the change from Git, so no cluster credentials are stored in GitHub.
 
 ## Built with
